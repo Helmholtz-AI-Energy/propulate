@@ -29,7 +29,7 @@ def parallel_sphere(params: dict[str, float], comm: MPI.Comm = MPI.COMM_SELF) ->
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
     comm : MPI.Comm
         The communicator of the worker.

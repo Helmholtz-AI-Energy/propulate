@@ -30,7 +30,7 @@ def ind_loss(params: dict[str, int | float | str]) -> Generator[float, None, Non
 
     Parameters
     ----------
-    params : Dict[str, int | float | str]
+    params : dict[str, int | float | str]
         The parameters to be optimized.
 
     Returns

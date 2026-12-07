@@ -322,9 +322,9 @@ class DynamicSurrogate(Surrogate):
 
     Attributes
     ----------
-    limits : Union[Dict[str, Tuple[float, float]], Dict[str, Tuple[int, int]], Dict[str, Tuple[str, ...]]]
+    limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
         The hyperparameter configuration space's limits.
-    encodings : Dict[str, Dict[str, int]]
+    encodings : dict[str, dict[str, int]]
         The encoding of categorical limit values to int.
     history_X : np.ndarray
         The encoded configurations.
@@ -387,7 +387,7 @@ class DynamicSurrogate(Surrogate):
 
         Parameters
         ----------
-        limits : Union[Dict[str, Tuple[float, float]], Dict[str, Tuple[int, int]], Dict[str, Tuple[str, ...]]
+        limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
             The hyperparameter configuration space's limits.
         """
         self.limits = limits
@@ -543,7 +543,7 @@ class DynamicSurrogate(Surrogate):
 
         Parameters
         ----------
-        data : Tuple[np.ndarray, float]
+        data : tuple[np.ndarray, float]
             The configurations and final losses of the merged run.
         """
         if len(data) != 2:
@@ -576,7 +576,7 @@ class DynamicSurrogate(Surrogate):
 
         Returns
         -------
-        Tuple[np.ndarray, float]
+        tuple[np.ndarray, float]
             The latest configuration and loss.
         """
         # Return empty array if no data is available.

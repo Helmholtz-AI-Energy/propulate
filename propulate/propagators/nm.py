@@ -12,7 +12,7 @@ class ParallelNelderMead(Propagator):
 
     Attributes
     ----------
-    limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+    limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
         The search space, i.e., the limits of (hyper-)parameters to be optimized.
     alpha : float
         The reflection parameter.
@@ -25,7 +25,7 @@ class ParallelNelderMead(Propagator):
     generation : int
         The current optimization iteration. Not the same as a normal Nelder-Mead iteration,
         since there can only be a single loss evaluation per iteration in the adapted algorithm.
-    simplex : List[propulate.population.Individual]
+    simplex : list[propulate.population.Individual]
         The list of ``Individual`` instances forming the current simplex.
 
     """
@@ -46,7 +46,7 @@ class ParallelNelderMead(Propagator):
 
         Parameters
         ----------
-        limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+        limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
             The search space, i.e., the limits of the (hyper-)parameters to be optimized.
         rng : random.Random, optional
             The separate random number generator of the Propulate optimization.
@@ -89,7 +89,7 @@ class ParallelNelderMead(Propagator):
 
         Parameters
         ----------
-        inds : List[propulate.population.Individual]
+        inds : list[propulate.population.Individual]
             The individuals the propagator is applied to.
 
         Returns

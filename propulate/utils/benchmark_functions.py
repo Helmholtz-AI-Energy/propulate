@@ -17,7 +17,7 @@ def rosenbrock(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -43,7 +43,7 @@ def step(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -68,7 +68,7 @@ def quartic(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -96,7 +96,7 @@ def rastrigin(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -123,7 +123,7 @@ def griewank(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -148,7 +148,7 @@ def schwefel(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -181,7 +181,7 @@ def bisphere(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -216,7 +216,7 @@ def birastrigin(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -242,7 +242,7 @@ def bukin_n6(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -263,7 +263,7 @@ def egg_crate(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -284,7 +284,7 @@ def himmelblau(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -305,7 +305,7 @@ def keane(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -326,7 +326,7 @@ def leon(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -347,7 +347,7 @@ def sphere(params: dict[str, float]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, float]
+    params : dict[str, float]
         The function parameters.
 
     Returns
@@ -373,7 +373,7 @@ def get_function_search_space(
     -------
     Callable
         The callable function.
-    Dict[str, tuple[float, float]]
+    dict[str, tuple[float, float]]
         The search space.
     """
     if fname == "bukin":
@@ -603,7 +603,7 @@ def parse_arguments(
     -------
     Namespace
         The namespace of all parsed arguments.
-    Dict[str, bool]
+    dict[str, bool]
         A dictionary logging if one of the PSO hyperparameters was actually set. Only relevant for PSO.
     """
     parser = argparse.ArgumentParser(

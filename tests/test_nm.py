@@ -40,7 +40,7 @@ def test_cmaes(function_parameters: tuple[str, float], mpi_tmp_path: pathlib.Pat
 
     Parameters
     ----------
-    function_parameters : Tuple[str, float]
+    function_parameters : tuple[str, float]
         The tuple containing each function name along with its global minimum.
     mpi_tmp_path : pathlib.Path
         The temporary checkpoint directory.

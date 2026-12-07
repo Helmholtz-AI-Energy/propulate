@@ -155,7 +155,7 @@ enable data-parallel training of each individual. This is what happens in the ``
 
     def get_data_loaders(
         batch_size: int, subgroup_comm: MPI.Comm
-    ) -> Tuple[DataLoader, DataLoader]:
+    ) -> tuple[DataLoader, DataLoader]:
         """
         Get MNIST train and validation dataloaders.
 
@@ -327,14 +327,14 @@ initial model with ``DDP`` and use the ``DistributedSampler`` when getting the t
 
 
     def ind_loss(
-        params: Dict[str, Union[int, float, str]], subgroup_comm: MPI.Comm
+        params: dict[str, int | float | str], subgroup_comm: MPI.Comm
     ) -> float:
         """
         Loss function for evolutionary optimization with Propulate. Minimize the model's negative validation accuracy.
 
         Parameters
         ----------
-        params : Dict[str, int | float | str]
+        params : dict[str, int | float | str]
             The hyperparameters to be optimized evolutionarily.
         subgroup_comm : MPI.Comm
             Each multi-rank worker's subgroup communicator.

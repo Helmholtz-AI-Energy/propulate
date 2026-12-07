@@ -50,13 +50,13 @@ class Propulator:
         The island displacements.
     island_idx : int
         The island's index.
-    loss_fn : Union[Callable, Generator[float, None, None]]
+    loss_fn : Callable | Generator[float, None, None]
         The loss function to be minimized.
     migration_prob : float
         The migration probability.
     migration_topology : np.ndarray
         The migration topology.
-    population : List[propulate.population.Individual]
+    population : list[propulate.population.Individual]
         The population list of individuals on that island.
     propagator : propulate.Propagator
         The evolutionary operator.
@@ -100,7 +100,7 @@ class Propulator:
 
         Parameters
         ----------
-        loss_fn : Union[Callable, Generator[float, None, None]]
+        loss_fn : Callable | Generator[float, None, None]
             The loss function to be minimized.
         propagator : propulate.propagators.Propagator
             The propagator to apply for breeding.
@@ -198,7 +198,7 @@ class Propulator:
 
         Returns
         -------
-        List[propulate.population.Individual]
+        list[propulate.population.Individual]
             All active individuals in the current population.
         int
             The number of currently active individuals.
@@ -374,7 +374,7 @@ class Propulator:
 
         Returns
         -------
-        List[propulate.population.Individual]
+        list[propulate.population.Individual]
             All unique individuals in the current population.
         """
         unique_inds: list[Individual] = []
@@ -396,7 +396,7 @@ class Propulator:
 
         Parameters
         ----------
-        populations : List[List[propulate.population.Individual]]
+        populations : list[list[propulate.population.Individual]]
             A list of all islands' sorted population lists.
 
         Returns
@@ -554,9 +554,9 @@ class Propulator:
 
         Returns
         -------
-        List[List[propulate.population.Individual | int]]
+        list[list[propulate.population.Individual | int]]
             The individuals and their occurrences.
-        List[propulate.population.Individual]
+        list[propulate.population.Individual]
             The unique individuals in the population.
         """
         if active:
@@ -594,7 +594,7 @@ class Propulator:
 
         Returns
         -------
-        List[List[propulate.population.Individual] | propulate.population.Individual]
+        list[list[propulate.population.Individual] | propulate.population.Individual]
             The top-n best individuals on each island.
         """
         if self.propulate_comm is None:

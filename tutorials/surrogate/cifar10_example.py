@@ -201,7 +201,7 @@ class Net(nn.Module):
 
         Parameters
         ----------
-        batch: Tuple[torch.Tensor, torch.Tensor]
+        batch: tuple[torch.Tensor, torch.Tensor]
             The input batch.
         batch_idx: int
             The batch index.
@@ -222,7 +222,7 @@ class Net(nn.Module):
 
         Parameters
         ----------
-        batch: Tuple[torch.Tensor, torch.Tensor]
+        batch: tuple[torch.Tensor, torch.Tensor]
             The current batch.
         batch_idx: int
             The batch index.
@@ -310,7 +310,7 @@ def ind_loss(
 
     Parameters
     ----------
-    params : Dict[str, int | float | str]]
+    params : dict[str, int | float | str]
         The parameters to be optimized.
 
     Returns

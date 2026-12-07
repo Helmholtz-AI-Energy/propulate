@@ -49,7 +49,7 @@ def test_islands(
 
     Parameters
     ----------
-    global_variables : Tuple[random.Random, Callable, Dict[str, Tuple[float, float]], propulate.Propagator]
+    global_variables : tuple[random.Random, Callable, dict[str, tuple[float, float]], propulate.Propagator]
         Global variables used by most of the tests in this module.
     pollination : bool
         Whether pollination or real migration should be used.
@@ -88,7 +88,7 @@ def test_checkpointing_isolated(
 
     Parameters
     ----------
-    global_variables : Tuple[random.Random, Callable, Dict[str, Tuple[float, float]], propulate.Propagator]
+    global_variables : tuple[random.Random, Callable, dict[str, tuple[float, float]], propulate.Propagator]
         Global variables used by most of the tests in this module.
     mpi_tmp_path : pathlib.Path
         The temporary checkpoint directory.
@@ -138,7 +138,7 @@ def test_checkpointing(
 
     Parameters
     ----------
-    global_variables : Tuple[random.Random, Callable, Dict[str, Tuple[float, float]], propulate.Propagator]
+    global_variables : tuple[random.Random, Callable, dict[str, tuple[float, float]], propulate.Propagator]
         Global variables used by most of the tests in this module.
     pollination : bool
         Whether pollination or real migration should be used.
@@ -192,7 +192,7 @@ def test_checkpointing_unequal_populations(
 
     Parameters
     ----------
-    global_variables : Tuple[random.Random, Callable, Dict[str, Tuple[float, float]], propulate.Propagator]
+    global_variables : tuple[random.Random, Callable, dict[str, tuple[float, float]], propulate.Propagator]
         Global variables used by most of the tests in this module.
     pollination : bool
         Whether pollination or real migration should be used.

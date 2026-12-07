@@ -28,7 +28,7 @@ class Pollinator(Propulator):
     ----------
     immigration_propagator : Type[propulate.propagators.Propagator]
         The immigration propagator, i.e., how to choose individuals to be replaced by immigrants on target island.
-    replaced : List[propulate.population.Individual]
+    replaced : list[propulate.population.Individual]
         The individuals to be replaced by the immigrants.
 
     Methods
@@ -69,7 +69,7 @@ class Pollinator(Propulator):
 
         Parameters
         ----------
-        loss_fn : Union[Callable, Generator[float, None, None]]
+        loss_fn : Callable | Generator[float, None, None]
             The loss function to be minimized.
         propagator : propulate.propagators.Propagator
             The propagator to apply for breeding.
@@ -305,9 +305,9 @@ class Pollinator(Propulator):
 
         Returns
         -------
-        List[List[propulate.population.Individual | int]]
+        list[list[propulate.population.Individual | int]]
             The individuals and their occurrences.
-        List[propulate.population.Individual]
+        list[propulate.population.Individual]
             All unique individuals in the population.
         """
         if active:

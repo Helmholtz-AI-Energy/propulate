@@ -47,7 +47,7 @@ worker with ``allreduce``:
   :emphasize-lines: 1, 14-15, 26
 
 
-  def parallel_sphere(params: Dict[str, float], comm: MPI.Comm = MPI.COMM_SELF) -> float:
+  def parallel_sphere(params: dict[str, float], comm: MPI.Comm = MPI.COMM_SELF) -> float:
       """
       Parallel sphere function to showcase using multi-rank workers in Propulate.
 
@@ -58,7 +58,7 @@ worker with ``allreduce``:
 
       Parameters
       ----------
-      params : Dict[str, float]
+      params : dict[str, float]
           The function parameters.
       comm : MPI.Comm
           The communicator of the worker. Default is MPI.COMM_SELF, corresponding to the single-rank worker case.
