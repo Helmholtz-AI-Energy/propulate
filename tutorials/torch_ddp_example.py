@@ -261,7 +261,7 @@ def ind_loss(params: dict[str, int | float | str], subgroup_comm: MPI.Comm) -> f
 
     Parameters
     ----------
-    params : Dict[str, int | float | str]
+    params : dict[str, int | float | str]
         The hyperparameters to be optimized evolutionarily.
     subgroup_comm : MPI.Comm
         Each multi-rank worker's subgroup communicator.

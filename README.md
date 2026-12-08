@@ -150,7 +150,7 @@ First, we need to define the key ingredients that define our optimization proble
 
   In this example, the loss function whose minimum we want to find is the sphere function:
   ```python
-  def sphere(params: Dict[str, float]) -> float:
+  def sphere(params: dict[str, float]) -> float:
       """
       Sphere function: continuous, convex, separable, differentiable, unimodal
 
@@ -159,7 +159,7 @@ First, we need to define the key ingredients that define our optimization proble
 
       Parameters
       ----------
-      params: Dict[str, float]
+      params: dict[str, float]
           The function parameters.
 
       Returns

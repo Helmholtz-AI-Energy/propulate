@@ -155,14 +155,14 @@ the hyperparameters we want to optimize are highlighted in pink. We start with d
             return x
 
         def training_step(
-            self, batch: Tuple[torch.Tensor, torch.Tensor], batch_idx: int
+            self, batch: tuple[torch.Tensor, torch.Tensor], batch_idx: int
         ) -> torch.Tensor:
             """
             Calculate loss for training step in Lightning train loop.
 
             Parameters
             ----------
-            batch : Tuple[torch.Tensor, torch.Tensor]
+            batch : tuple[torch.Tensor, torch.Tensor]
                 The input batch.
             batch_idx : int
                 Its batch index.
@@ -181,14 +181,14 @@ the hyperparameters we want to optimize are highlighted in pink. We start with d
             return loss_val
 
         def validation_step(
-            self, batch: Tuple[torch.Tensor, torch.Tensor], batch_idx: int
+            self, batch: tuple[torch.Tensor, torch.Tensor], batch_idx: int
         ) -> torch.Tensor:
             """
             Calculate loss for validation step in Lightning validation loop during training.
 
             Parameters
             ----------
-            batch : Tuple[torch.Tensor, torch.Tensor]
+            batch : tuple[torch.Tensor, torch.Tensor]
                 The current batch
             batch_idx : int
                 The batch index.
@@ -228,7 +228,7 @@ We also need some helper function to load the MNIST data:
 
 .. code-block:: python
 
-    def get_data_loaders(batch_size: int) -> Tuple[DataLoader, DataLoader]:
+    def get_data_loaders(batch_size: int) -> tuple[DataLoader, DataLoader]:
         """
         Get MNIST train and validation dataloaders.
 
@@ -290,13 +290,13 @@ order to find the best hyperparameters for our model:
 .. code-block:: python
     :emphasize-lines: 16-18, 22-26, 32-35, 60
 
-    def ind_loss(params: Dict[str, Union[int, float, str]]) -> float:
+    def ind_loss(params: dict[str, int | float | str]) -> float:
         """
         Loss function for evolutionary optimization with Propulate. Minimize the model's negative validation accuracy.
 
         Parameters
         ----------
-        params : Dict[str, int | float | str]
+        params : dict[str, int | float | str]
             The hyperparameters to be optimized evolutionarily.
 
         Returns

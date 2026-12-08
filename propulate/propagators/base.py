@@ -78,12 +78,12 @@ class Propagator:
 
         Parameters
         ----------
-        inds : List[propulate.population.Individual]
+        inds : list[propulate.population.Individual]
             The input individuals the propagator is applied to.
 
         Returns
         -------
-        List[propulate.population.Individual] | propulate.population.Individual
+        list[propulate.population.Individual] | propulate.population.Individual
             The individual(s) bred by applying the propagator.
             While this abstract base class method actually returns ``None``, each concrete child class of ``Propagator``
             should return an ``Individual`` instance or a list of them.
@@ -208,12 +208,12 @@ class Conditional(Propagator):
 
         Parameters
         ----------
-        inds : List[propulate.population.Individual]
+        inds : list[propulate.population.Individual]
             The input individuals the propagator is applied to.
 
         Returns
         -------
-        List[propulate.population.Individual]
+        list[propulate.population.Individual]
             The output individuals returned by the conditional propagator.
         """
         if len(inds) >= self.pop_size:  # If number of evaluated individuals >= `pop_size`, apply `true_prop`.
@@ -228,7 +228,7 @@ class Compose(Propagator):
 
     Attributes
     ----------
-    propagators : List[propulate.propagators.Propagator]
+    propagators : list[propulate.propagators.Propagator]
         The propagators to be stacked together.
 
     Notes
@@ -246,7 +246,7 @@ class Compose(Propagator):
 
         Parameters
         ----------
-        propagators : List[propulate.propagators.Propagator]
+        propagators : list[propulate.propagators.Propagator]
             The propagators to be stacked together sequentially.
 
         Raises
@@ -276,12 +276,12 @@ class Compose(Propagator):
 
         Parameters
         ----------
-        inds : List[propulate.population.Individual]
+        inds : list[propulate.population.Individual]
             The input individuals the propagator is applied to.
 
         Returns
         -------
-        List[propulate.population.Individual]
+        list[propulate.population.Individual]
             The output individuals after application of the propagator.
         """
         for p in self.propagators:
@@ -322,12 +322,12 @@ class SelectMin(Propagator):
 
         Parameters
         ----------
-        inds : List[propulate.population.Individual]
+        inds : list[propulate.population.Individual]
             The input individuals the propagator is applied to.
 
         Returns
         -------
-        List[propulate.population.Individual]
+        list[propulate.population.Individual]
             The selected output individuals after application of the propagator.
 
         Raises
@@ -376,12 +376,12 @@ class SelectMax(Propagator):
 
         Parameters
         ----------
-        inds : List[propulate.population.Individual]
+        inds : list[propulate.population.Individual]
             The individuals the propagator is applied to.
 
         Returns
         -------
-        List[propulate.population.Individual]
+        list[propulate.population.Individual]
             The selected individuals after application of the propagator.
 
         Raises
@@ -429,12 +429,12 @@ class SelectUniform(Propagator):
 
         Parameters
         ----------
-        inds : List[propulate.population.Individual]
+        inds : list[propulate.population.Individual]
             The individuals the propagator is applied to.
 
         Returns
         -------
-        List[propulate.population.Individual]
+        list[propulate.population.Individual]
             The selected individuals after application of the propagator.
 
         Raises
@@ -455,7 +455,7 @@ class InitUniform(Stochastic):
 
     Attributes
     ----------
-    limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+    limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
         The search space, i.e., the limits of (hyper-)parameters to be optimized.
 
     Notes
@@ -479,7 +479,7 @@ class InitUniform(Stochastic):
 
         Parameters
         ----------
-        limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+        limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
             The search space, i.e., the limits of (hyper-)parameters to be optimized.
         parents : int, optional
             The number of parents. Default is 0.
@@ -546,7 +546,7 @@ class Gaussian(Propagator):
 
         Parameters
         ----------
-        limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+        limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
             The search space, i.e., limits of (hyper-)parameters to be optimized.
         scale : float
             The standard deviation of the Gaussian distribution.

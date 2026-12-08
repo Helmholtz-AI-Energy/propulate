@@ -44,7 +44,7 @@ def get_default_propagator(
     ----------
     pop_size : int
         The number of individuals in the breeding population.
-    limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+    limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
         The (hyper-)parameters to be optimized, i.e., the search space.
     crossover_prob : float, optional
         The uniform-crossover probability. Default is 0.7.

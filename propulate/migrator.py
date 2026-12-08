@@ -25,7 +25,7 @@ class Migrator(Propulator):
 
     Attributes
     ----------
-    emigrated : List[propulate.population.Individual]
+    emigrated : list[propulate.population.Individual]
         A list of emigrated individuals to be deactivated on the sending island.
 
     Methods
@@ -65,7 +65,7 @@ class Migrator(Propulator):
 
         Parameters
         ----------
-        loss_fn : Union[Callable, Generator[float, None, None]]
+        loss_fn : Callable | Generator[float, None, None]
             The loss function to be minimized.
         propagator: propulate.propagators.Propagator
             The propagator to apply for breeding.

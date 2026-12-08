@@ -60,7 +60,7 @@ class Islands:
 
         Parameters
         ----------
-        loss_fn : Union[Callable, Generator[float, None, None]]
+        loss_fn : Callable | Generator[float, None, None]
             The loss function to be minimized.
         propagator : propulate.propagators.Propagator
             The propagator, i.e., evolutionary operator, to apply for breeding.
@@ -288,7 +288,7 @@ class Islands:
 
         Returns
         -------
-        List[List[propulate.population.Individual] | propulate.population.Individual]
+        list[list[propulate.population.Individual] | propulate.population.Individual]
             The top-n best individuals on each island.
         """
         self.propulator.propulate(logging_interval, debug)
@@ -306,7 +306,7 @@ class Islands:
 
         Returns
         -------
-        List[List[propulate.population.Individual] | propulate.population.Individual]
+        list[list[propulate.population.Individual] | propulate.population.Individual]
             The top-n best individuals on each island.
         """
         return self.propulator.summarize(top_n, debug)

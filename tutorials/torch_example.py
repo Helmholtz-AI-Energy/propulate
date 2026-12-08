@@ -134,7 +134,7 @@ class Net(LightningModule):
 
         Parameters
         ----------
-        batch : Tuple[torch.Tensor, torch.Tensor]
+        batch : tuple[torch.Tensor, torch.Tensor]
             The input batch.
         batch_idx : int
             Its batch index.
@@ -158,7 +158,7 @@ class Net(LightningModule):
 
         Parameters
         ----------
-        batch : Tuple[torch.Tensor, torch.Tensor]
+        batch : tuple[torch.Tensor, torch.Tensor]
             The current batch
         batch_idx : int
             The batch index.
@@ -241,7 +241,7 @@ def ind_loss(params: dict[str, int | float | str]) -> float:
 
     Parameters
     ----------
-    params : Dict[str, int | float | str]
+    params : dict[str, int | float | str]
         The hyperparameters to be optimized evolutionarily.
 
     Returns

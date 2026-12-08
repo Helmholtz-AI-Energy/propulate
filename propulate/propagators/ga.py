@@ -16,7 +16,7 @@ class PointMutation(Stochastic):
     ----------
     points : int
         The number of points to mutate.
-    limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+    limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
         The search space, i.e., the limits of (hyper-)parameters to be optimized.
 
     Notes
@@ -40,7 +40,7 @@ class PointMutation(Stochastic):
 
         Parameters
         ----------
-        limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+        limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
             The search space, i.e., the limits of the (hyper-)parameters to be optimized.
         points : int, optional
             The number of points to mutate. Default is 1.
@@ -109,7 +109,7 @@ class RandomPointMutation(Stochastic):
         The minimum number of points to mutate.
     max_points : int
         The maximum number of points to mutate.
-    limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+    limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
         The search space, i.e., the limits of (hyper-)parameters to be optimized.
 
     Notes
@@ -134,7 +134,7 @@ class RandomPointMutation(Stochastic):
 
         Parameters
         ----------
-        limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+        limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
             The limits of the parameters to optimize, i.e., the search space.
         min_points : int, optional
             minimum number of points to mutate. Default is 1.
@@ -213,7 +213,7 @@ class IntervalMutationNormal(Stochastic):
         The scaling factor for the interval width to obtain standard deviation.
     points : int
         The number of points to mutate.
-    limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+    limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
         The search space, i.e., the limits of (hyper-)parameters to be optimized.
 
     Notes
@@ -238,7 +238,7 @@ class IntervalMutationNormal(Stochastic):
 
         Parameters
         ----------
-        limits : Dict[str, Tuple[float, float]] | Dict[str, Tuple[int, int]] | Dict[str, Tuple[str, ...]]
+        limits : dict[str, tuple[float, float]] | dict[str, tuple[int, int]] | dict[str, tuple[str, ...]]
             The limits of the (hyper-)parameters to be optimized, i.e., the search space.
         sigma_factor : float, optional
             The scaling factor for the interval width to obtain the standard deviation. Default is 0.1.
@@ -349,7 +349,7 @@ class CrossoverUniform(Stochastic):  # uniform crossover
 
         Parameters
         ----------
-        inds : List[propulate.population.Individual]
+        inds : list[propulate.population.Individual]
             The individuals the propagator is applied to.
 
         Returns
@@ -471,7 +471,7 @@ class CrossoverSigmoid(Stochastic):
 
         Parameters
         ----------
-        inds : List[propulate.population.Individual]
+        inds : list[propulate.population.Individual]
             The individuals the propagator is applied to.
 
         Returns

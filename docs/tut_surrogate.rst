@@ -47,7 +47,7 @@ function are left unchanged and reused as before:
         ...  # Reused from hyperparameter optimization tutorial without changes!
 
 
-    def get_data_loaders(batch_size: int) -> Tuple[DataLoader, DataLoader]:
+    def get_data_loaders(batch_size: int) -> tuple[DataLoader, DataLoader]:
         """
         Get MNIST train and validation dataloaders.
 
@@ -80,14 +80,14 @@ on the provided value.
     :emphasize-lines: 3, 14-15, 91
 
     def ind_loss(
-        params: Dict[str, Union[int, float, str]],
+        params: dict[str, int | float | str],
     ) -> Generator[float, None, None]:
         """
         Loss function for evolutionary optimization with Propulate. Minimize the model's negative validation accuracy.
 
         Parameters
         ----------
-        params : Dict[str, int | float | str]
+        params : dict[str, int | float | str]
             The parameters to be optimized.
 
         Returns

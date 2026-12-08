@@ -79,7 +79,7 @@ As the very first step, we need to define the key ingredients that define the op
 
   .. code-block:: python
 
-    def sphere(params: Dict[str, float]) -> float:
+    def sphere(params: dict[str, float]) -> float:
         """
         Sphere function: continuous, convex, separable, differentiable, unimodal.
 
@@ -88,7 +88,7 @@ As the very first step, we need to define the key ingredients that define the op
 
         Parameters
         ----------
-        params: Dict[str, float]
+        params: dict[str, float]
             The function parameters.
 
         Returns

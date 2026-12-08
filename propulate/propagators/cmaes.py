@@ -46,7 +46,7 @@ class CMAParameter:
         individuals evaluated (better runtime, more exploitation, less ``decompose_in_each_generation``).
     lambd : int
         The number of individuals considered for each generation.
-    limits : Dict[str, float]
+    limits : dict[str, float]
         The limits of the search space.
     mean : numpy.ndarray
         The distribution's mean.
@@ -676,7 +676,7 @@ class CMAPropagator(Propagator):
         ----------
         adapter : CMAAdapter
             The adaptation strategy of CMA-ES.
-        limits : Dict[str, float]
+        limits : dict[str, float]
             The limits of the search space.
         decompose_in_each_generation : bool, optional
             If True, decompose covariance matrix for each generation (worse runtime, less exploitation, more
@@ -737,7 +737,7 @@ class CMAPropagator(Propagator):
 
         Parameters
         ----------
-        inds : List[propulate.population.Individual]
+        inds : list[propulate.population.Individual]
             Available individuals.
 
         Returns
