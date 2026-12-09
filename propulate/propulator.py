@@ -20,6 +20,8 @@ from .propagators import Propagator, SelectMin
 from .surrogate import Surrogate
 
 log = logging.getLogger(__name__)  # Get logger instance.
+"""Logger for the propulator module."""
+
 SURROGATE_KEY: Final[str] = "_s"  # Key for ``Surrogate`` data in ``Individual``
 
 

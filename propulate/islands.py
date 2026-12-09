@@ -15,6 +15,7 @@ from .propulator import Propulator
 from .surrogate import Surrogate
 
 log = logging.getLogger(__name__)  # Get logger instance.
+"""Logger for the islands module."""
 
 
 class Islands:

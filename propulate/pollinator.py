@@ -14,6 +14,7 @@ from .propulator import Propulator
 from .surrogate import Surrogate
 
 log = logging.getLogger(__name__)
+"""Logger for the pollinator module."""
 
 
 class Pollinator(Propulator):
