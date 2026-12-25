@@ -1,4 +1,5 @@
 import random
+from typing import Any
 
 import pytest
 
@@ -33,7 +34,7 @@ def test_crossover_sigmoid_prefers_better_parent(loss_first: float, loss_second:
 
 def test_random_point_mutation_discrete_ordinal() -> None:
     """Test that random point mutation only picks given values for ordinal parameters with more than two values."""
-    limits = {"batch_size": (8, 16, 32, 64)}
+    limits: dict[str, Any] = {"batch_size": (8, 16, 32, 64)}
     ind = Individual({"batch_size": 8}, limits)
     mutate = RandomPointMutation(limits, rng=random.Random(42))
 
