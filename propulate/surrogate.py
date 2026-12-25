@@ -232,6 +232,8 @@ class StaticSurrogate(Surrogate):
         """
         Replace the baseline with the current run if the final loss is better, or if there is no prior run.
 
+        Incomplete, i.e., cancelled, runs are ignored.
+
         Parameters
         ----------
         loss : float
@@ -240,6 +242,10 @@ class StaticSurrogate(Surrogate):
         if self.first_run:
             self.baseline = self.current_run.copy()
             self.first_run = False
+            return
+
+        # Only complete runs can become the baseline. The remaining entries of a cancelled run are still zero.
+        if self.synthetic_id < self.current_run.size:
             return
 
         # Check if current run is better than baseline.

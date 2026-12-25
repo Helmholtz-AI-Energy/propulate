@@ -8,6 +8,7 @@ import pytest
 from mpi4py import MPI
 
 from propulate import Islands, Propulator, surrogate
+from propulate.population import Individual
 from propulate.utils import get_default_propagator, set_logger_config
 
 pytestmark = [
@@ -42,6 +43,36 @@ def ind_loss(params: dict[str, int | float | str]) -> Generator[float, None, Non
     num_iterations = 20
     for i in range(num_iterations):
         yield (10 * params["start"] * np.exp(-i / 10) + rng.standard_normal() / 100 + params["limit"] + 1 / 10000 * i**2)
+
+
+@pytest.mark.mpi_skip
+def test_static_cancelled_run_keeps_baseline() -> None:
+    """Test that a cancelled run does not replace the baseline of the static surrogate."""
+    limits = {"x": (0.0, 1.0)}
+    ind = Individual({"x": 0.5}, limits)
+    static_surrogate = surrogate.StaticSurrogate()
+
+    def run(losses: list[float]) -> bool:
+        """Evaluate one run like the propulator does and return whether it was cancelled."""
+        static_surrogate.start_run(ind)
+        cancelled = False
+        for loss in losses:
+            cancelled = static_surrogate.cancel(loss)
+            if cancelled:
+                break
+        static_surrogate.update(loss)
+        return cancelled
+
+    first = [10.0, 8.0, 6.0, 4.0]
+    better = [9.0, 7.0, 5.0, 3.0]
+
+    assert not run(first)
+    assert run([10.0, 30.0, 30.0, 30.0])
+    np.testing.assert_array_equal(static_surrogate.data(), first)
+
+    # A better run is neither cancelled nor ignored afterwards.
+    assert not run(better)
+    np.testing.assert_array_equal(static_surrogate.data(), better)
 
 
 def test_static(mpi_tmp_path: Path) -> None:
