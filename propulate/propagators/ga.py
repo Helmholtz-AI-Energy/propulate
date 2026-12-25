@@ -192,7 +192,11 @@ class RandomPointMutation(Stochastic):
             for i in to_mutate:
                 if isinstance(ind[i], int):
                     # Return randomly selected element from int range(start, stop, step).
-                    ind[i] = self.rng.randint(*self.limits[i])
+                    if len(self.limits[i]) == 2:
+                        ind[i] = self.rng.randint(*self.limits[i])
+                    # Return randomly selected element from given tuple of elements.
+                    else:
+                        ind[i] = self.rng.choice(self.limits[i])
                 elif isinstance(ind[i], float):
                     # Return random floating point number N within limits.
                     ind[i] = self.rng.uniform(*self.limits[i])
@@ -481,12 +485,13 @@ class CrossoverSigmoid(Stochastic):
         """
         ind = copy.deepcopy(inds[0])  # Consider 1st parent.
         ind.loss = float("inf")  # Initialize individual's loss attribute.
+        # Determine probability of keeping a trait of the 1st parent. The better parent always gets at least 50 %.
         if inds[0].loss <= inds[1].loss:
             delta = inds[0].loss - inds[1].loss
-            fraction = 1 / (1 + np.exp(-delta / self.temperature))
+            fraction = 1 / (1 + np.exp(delta / self.temperature))
         else:
             delta = inds[1].loss - inds[0].loss
-            fraction = 1 - 1 / (1 + np.exp(-delta / self.temperature))
+            fraction = 1 - 1 / (1 + np.exp(delta / self.temperature))
 
         if self.rng.random() < self.probability:  # Apply propagator only with specified `probability`.
             # Replace traits in 1st parent with values of 2nd parent with Boltzmann probability.
